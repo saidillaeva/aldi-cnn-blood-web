@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Данные и большие файлы (датасет скачивается отдельно, см. data/README.md)
+data/*
+!data/README.md
+!data/.gitkeep
+models/*.pt
+models/*.pth
+runs/
+*.sqlite3
+*.db
+
+# IDE / ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Временные файлы Word
+~$*.docx
