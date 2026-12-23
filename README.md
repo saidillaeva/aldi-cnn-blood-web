@@ -41,6 +41,23 @@ docs/vkr/       текст ВКР
 docs/diagrams/  UML-диаграммы, схемы БД
 ```
 
+## Запуск (модель)
+
+```
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+python ml/models.py                                   # слои и число параметров сетей
+python -m pytest tests -v                             # автотесты
+python ml/prepare_data.py --data путь/к/cell_images   # подготовка датасета NIH
+python ml/train.py --model aldi --seed 1              # обучение ALDI-CNN
+python ml/train.py --model base --seed 1              # обучение Base-CNN для сравнения
+```
+
+Варианты для абляции: `aldi-noBN`, `aldi-noDropout`, `aldi-noBlock3`, `aldi-noAug`;
+улучшенный вариант с цветовой аугментацией: `aldi-color`.
+
 ## Распределение задач
 
 См. [TASKS.md](TASKS.md).

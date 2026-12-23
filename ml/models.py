@@ -76,6 +76,23 @@ class ALDICNN(nn.Sequential):
 
 MODELS = {"base": BaseCNN, "aldi": ALDICNN}
 
+# Варианты для обучения: имя -> (параметры ALDICNN или None для Base-CNN, аугментация).
+# Аугментация: False — нет, True — геометрическая, "color" — геометрическая + цветовая.
+VARIANTS = {
+    "base":           (None, False),
+    "aldi":           ({}, True),
+    "aldi-noBN":      ({"batch_norm": False}, True),    # абляция: без BatchNorm
+    "aldi-noDropout": ({"dropout": False}, True),       # абляция: без Dropout
+    "aldi-noBlock3":  ({"block3": False}, True),        # абляция: без третьего блока
+    "aldi-noAug":     ({}, False),                      # абляция: без аугментации
+    "aldi-color":     ({}, "color"),                    # ALDI-CNN + цветовая аугментация
+}
+
+
+def build(variant, mean_rgb=(0.0, 0.0, 0.0)):
+    kwargs, _ = VARIANTS[variant]
+    return BaseCNN(mean_rgb) if kwargs is None else ALDICNN(mean_rgb, **kwargs)
+
 
 def count_params(model):
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
