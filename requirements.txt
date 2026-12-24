@@ -2,4 +2,6 @@ numpy
 pillow
 scikit-learn
 torch
+onnx
+onnxruntime
 pytest
