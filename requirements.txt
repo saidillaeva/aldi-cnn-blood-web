@@ -1,6 +1,8 @@
 numpy
 pillow
+scipy
 scikit-learn
+matplotlib
 torch
 onnx
 onnxruntime

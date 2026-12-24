@@ -54,6 +54,7 @@ python ml/prepare_data.py --data путь/к/cell_images   # подготовк�
 python ml/train.py --model aldi --seed 1              # обучение ALDI-CNN
 python ml/train.py --model base --seed 1              # обучение Base-CNN для сравнения
 python ml/export_onnx.py --run aldi_f0_s1 --name aldi_cnn   # перенос модели в ONNX для сайта
+python ml/summarize.py                                # итоговые таблицы, тест Макнемара, рисунки -> ml/report/
 ```
 
 Варианты для абляции: `aldi-noBN`, `aldi-noDropout`, `aldi-noBlock3`, `aldi-noAug`;

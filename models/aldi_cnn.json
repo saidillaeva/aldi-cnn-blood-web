@@ -1,0 +1,32 @@
+{
+ "file": "aldi_cnn.onnx",
+ "architecture": "aldi",
+ "seed": 1,
+ "fold": 0,
+ "params": 1072578,
+ "classes": [
+  "Parasitized",
+  "Uninfected"
+ ],
+ "positive_class": "Parasitized",
+ "input": "RGB 64x64, значения 0-255, NCHW",
+ "threshold": 0.5,
+ "uncertainty_zone": {
+  "low": 0.064,
+  "high": 0.865
+ },
+ "test_metrics@0.5": {
+  "threshold": 0.5,
+  "Accuracy": 94.78660874009711,
+  "Precision": 97.31506849315068,
+  "Recall": 91.97307094769549,
+  "Specificity": 97.52774974772956,
+  "F1": 94.56869009584665,
+  "AUC": 99.03199222834616,
+  "TP": 1776,
+  "FN": 155,
+  "FP": 49,
+  "TN": 1933
+ },
+ "max_diff_onnx_vs_torch": 2.980232238769531e-07
+}
